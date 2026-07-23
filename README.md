@@ -10,7 +10,7 @@ Proyek akhir (UAS) mata kuliah **Kapita Selekta Sistem Informasi (GIS)** dan **M
 
 | Komponen | Tautan |
 | --- | --- |
-| **WebGIS interaktif** | `[ISI: https://…]` |
+| **WebGIS interaktif** | [WebGIS] https://monitoring-vegetasi-probolinggo.vercel.app/ |
 | **Laporan akhir (PDF)** | [report/Laporan_Kelompok10_Bromo.pdf](https://docs.google.com/document/d/1zjrX5uBQgGvPJ_wozfPmrMRlA3PtTKpMNdeZ8BMBGrc/edit?usp=sharing) |
 | **Data & hasil berukuran besar** | [Google Drive](https://drive.google.com/drive/folders/1Zyx4AGdo0ZvqpYDMLAdsrIQIllTrvSxF) |
 
@@ -100,8 +100,8 @@ WebGIS memuat berkas GeoJSON melalui `fetch()`, sehingga **tidak dapat** dibuka 
 
 ```bash
 # 1. Clone repository
-git clone https://github.com/[USERNAME]/[NAMA-REPO].git
-cd [NAMA-REPO]
+git clone https://github.com/AhmadFauziRidwan/monitoring-vegetasi-probolinggo.git
+cd monitoring-vegetasi-probolinggo
 
 # 2. Jalankan server lokal dari folder ROOT repository (pilih salah satu)
 python -m http.server 8000      # Python 3
