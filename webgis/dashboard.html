@@ -72,64 +72,120 @@
           </div>
 
           <!-- Layer Control Panel -->
-          <div class="layer-panel">
-            <div class="layer-panel__title">Layer Control</div>
+          <div class="layer-panel" id="layer-panel">
+            <div class="layer-panel__header">
+              <div class="layer-panel__title">Layer Control</div>
+              <button class="layer-panel__toggle" id="layer-panel-toggle" aria-label="Toggle layer panel">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+              </button>
+            </div>
             
-            <div class="layer-panel__group-title">Batas Wilayah</div>
-            <label class="layer-item">
-              <input type="checkbox" class="layer-checkbox" data-layer="boundary" id="layer-boundary" checked>
-              <span class="layer-swatch" style="background: #FBBF24; border: 1.5px dashed #FBBF24;"></span>
-              Batas Kab. Probolinggo
-            </label>
+            <div class="layer-panel__body" id="layer-panel-body">
+              <div class="layer-panel__group-title">Batas Wilayah</div>
+              <label class="layer-item">
+                <input type="checkbox" class="layer-checkbox" data-layer="boundary" id="layer-boundary" checked>
+                <span class="layer-swatch" style="background: transparent; border: 1.5px dashed #FBBF24;"></span>
+                Batas Kab. Probolinggo
+              </label>
+              <div class="layer-opacity" data-layer="boundary">
+                <input type="range" min="0" max="100" value="90" class="opacity-slider" data-layer="boundary">
+                <span class="opacity-value">90%</span>
+              </div>
 
-            <div class="layer-panel__group-title">Tutupan Vegetasi</div>
-            <label class="layer-item">
-              <input type="checkbox" class="layer-checkbox" data-layer="target2023" id="layer-target2023">
-              <span class="layer-swatch" style="background: #065F46;"></span>
-              Vegetasi 2023
-            </label>
-            <label class="layer-item">
-              <input type="checkbox" class="layer-checkbox" data-layer="target2024" id="layer-target2024">
-              <span class="layer-swatch" style="background: #34D399;"></span>
-              Vegetasi 2024
-            </label>
+              <div class="layer-panel__group-title">Tutupan Vegetasi</div>
+              <label class="layer-item">
+                <input type="checkbox" class="layer-checkbox" data-layer="target2023" id="layer-target2023">
+                <span class="layer-swatch" style="background: #065F46;"></span>
+                Vegetasi 2023
+              </label>
+              <div class="layer-opacity" data-layer="target2023">
+                <input type="range" min="0" max="100" value="55" class="opacity-slider" data-layer="target2023">
+                <span class="opacity-value">55%</span>
+              </div>
 
-            <div class="layer-panel__group-title">Perubahan 2023–2024</div>
-            <label class="layer-item">
-              <input type="checkbox" class="layer-checkbox" data-layer="gain" id="layer-gain" checked>
-              <span class="layer-swatch" style="background: #06D6A0;"></span>
-              Gain (Bertambah)
-            </label>
-            <label class="layer-item">
-              <input type="checkbox" class="layer-checkbox" data-layer="loss" id="layer-loss" checked>
-              <span class="layer-swatch" style="background: #EF4444;"></span>
-              Loss (Berkurang)
-            </label>
+              <label class="layer-item">
+                <input type="checkbox" class="layer-checkbox" data-layer="target2024" id="layer-target2024">
+                <span class="layer-swatch" style="background: #34D399;"></span>
+                Vegetasi 2024
+              </label>
+              <div class="layer-opacity" data-layer="target2024">
+                <input type="range" min="0" max="100" value="55" class="opacity-slider" data-layer="target2024">
+                <span class="opacity-value">55%</span>
+              </div>
+
+              <div class="layer-panel__group-title">Perubahan 2023–2024</div>
+              <label class="layer-item">
+                <input type="checkbox" class="layer-checkbox" data-layer="gain" id="layer-gain" checked>
+                <span class="layer-swatch" style="background: #06D6A0;"></span>
+                Gain (Bertambah)
+              </label>
+              <div class="layer-opacity" data-layer="gain">
+                <input type="range" min="0" max="100" value="60" class="opacity-slider" data-layer="gain">
+                <span class="opacity-value">60%</span>
+              </div>
+
+              <label class="layer-item">
+                <input type="checkbox" class="layer-checkbox" data-layer="loss" id="layer-loss" checked>
+                <span class="layer-swatch" style="background: #EF4444;"></span>
+                Loss (Berkurang)
+              </label>
+              <div class="layer-opacity" data-layer="loss">
+                <input type="range" min="0" max="100" value="60" class="opacity-slider" data-layer="loss">
+                <span class="opacity-value">60%</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Map Controls: Reset View + Coordinates -->
+          <div class="map-controls-top">
+            <button class="map-control-btn" id="btn-reset-view" title="Reset ke batas wilayah">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3.8 3.8l4.6 4.6"/>
+                <path d="M20.2 3.8l-4.6 4.6"/>
+                <path d="M3.8 20.2l4.6-4.6"/>
+                <path d="M20.2 20.2l-4.6-4.6"/>
+                <rect x="2" y="2" width="20" height="20" rx="2"/>
+              </svg>
+              <span>Reset View</span>
+            </button>
           </div>
 
           <!-- Legend -->
-          <div class="map-legend">
-            <div class="map-legend__title">Legenda</div>
-            <div class="legend-item">
-              <span class="legend-swatch" style="background: transparent; border: 1.5px dashed #FBBF24;"></span>
-              Batas Kabupaten
+          <div class="map-legend" id="map-legend">
+            <div class="map-legend__header">
+              <div class="map-legend__title">Legenda</div>
+              <button class="map-legend__toggle" id="legend-toggle" aria-label="Toggle legenda">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+              </button>
             </div>
-            <div class="legend-item">
-              <span class="legend-swatch" style="background: #065F46;"></span>
-              Vegetasi 2023
+            <div class="map-legend__body" id="legend-body">
+              <div class="legend-item">
+                <span class="legend-swatch" style="background: transparent; border: 1.5px dashed #FBBF24;"></span>
+                Batas Kabupaten
+              </div>
+              <div class="legend-item">
+                <span class="legend-swatch" style="background: #065F46;"></span>
+                Vegetasi 2023
+              </div>
+              <div class="legend-item">
+                <span class="legend-swatch" style="background: #34D399;"></span>
+                Vegetasi 2024
+              </div>
+              <div class="legend-item">
+                <span class="legend-swatch" style="background: #06D6A0;"></span>
+                Gain (Bertambah)
+              </div>
+              <div class="legend-item">
+                <span class="legend-swatch" style="background: #EF4444;"></span>
+                Loss (Berkurang)
+              </div>
             </div>
-            <div class="legend-item">
-              <span class="legend-swatch" style="background: #34D399;"></span>
-              Vegetasi 2024
-            </div>
-            <div class="legend-item">
-              <span class="legend-swatch" style="background: #06D6A0;"></span>
-              Gain (Bertambah)
-            </div>
-            <div class="legend-item">
-              <span class="legend-swatch" style="background: #EF4444;"></span>
-              Loss (Berkurang)
-            </div>
+          </div>
+
+          <!-- Coordinate Display -->
+          <div class="coord-display" id="coord-display">
+            <span class="coord-display__icon">📍</span>
+            <span id="coord-text">-7.9400, 113.1000</span>
           </div>
 
           <!-- Basemap Switcher -->
@@ -141,41 +197,64 @@
         </div>
 
         <!-- Sidebar -->
-        <aside class="map-sidebar">
+        <aside class="map-sidebar" id="map-sidebar">
           <div class="sidebar-title">Ringkasan Analisis</div>
 
           <div class="sidebar-card">
-            <div class="sidebar-card__label">Luas Vegetasi 2023</div>
-            <div class="sidebar-card__value">103.272,29 Ha</div>
+            <div class="sidebar-card__label">Wilayah Studi</div>
+            <div class="sidebar-card__value sidebar-card__value--amber" style="font-size:1.1rem;">Kab. Probolinggo</div>
             <div class="sidebar-card__detail">
-              <span>1.032.722.852 m²</span>
-              <span>60,81% dari luas kabupaten</span>
+              <span>Objek target: <strong>Vegetasi</strong></span>
+              <span>Periode: <strong>2023 – 2024</strong></span>
+              <span>Luas wilayah: <strong>169.617 Ha (1.696,17 km²)</strong></span>
+            </div>
+          </div>
+
+          <div class="sidebar-card">
+            <div class="sidebar-card__label">Luas Vegetasi 2023</div>
+            <div class="sidebar-card__value">89.817,88 Ha (898,18 km²)</div>
+            <div class="sidebar-card__detail">
+              <span>898.178.791 m²</span>
+              <span>52,89% dari luas kabupaten</span>
             </div>
           </div>
 
           <div class="sidebar-card">
             <div class="sidebar-card__label">Luas Vegetasi 2024</div>
-            <div class="sidebar-card__value">115.558,61 Ha</div>
+            <div class="sidebar-card__value">101.361,24 Ha (1.013,61 km²)</div>
             <div class="sidebar-card__detail">
-              <span>1.155.586.129 m²</span>
-              <span>68,05% dari luas kabupaten</span>
+              <span>1.013.612.390 m²</span>
+              <span>59,69% dari luas kabupaten</span>
             </div>
           </div>
 
           <div class="sidebar-card">
             <div class="sidebar-card__label">Net Change (Perubahan Bersih)</div>
-            <div class="sidebar-card__value sidebar-card__value--amber">+12.286,33 Ha</div>
+            <div class="sidebar-card__value sidebar-card__value--amber">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; margin-right:4px;"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
+              +11.543,36 Ha (+115,43 km²)
+            </div>
             <div class="sidebar-card__detail">
-              <span>+122.863.277 m²</span>
-              <span>+11,90% peningkatan vegetasi</span>
+              <span>+115.433.599 m²</span>
+              <span style="color:var(--color-gain);">+12,85% peningkatan vegetasi</span>
             </div>
           </div>
 
-          <div class="sidebar-card">
-            <div class="sidebar-card__label">Informasi</div>
+          <div class="sidebar-card sidebar-card--mini">
+            <div class="sidebar-card__label">Gain vs Loss</div>
             <div class="sidebar-card__detail">
-              <span>• Klik polygon untuk detail</span>
+              <span style="color:var(--color-gain);">▲ Gain: 23.190,61 Ha (231,91 km²)</span>
+              <span style="color:var(--color-loss);">▼ Loss: 11.647,25 Ha (116,47 km²)</span>
+              <span>Tetap Vegetasi: 78.170,63 Ha (781,71 km²)</span>
+            </div>
+          </div>
+
+          <div class="sidebar-card sidebar-card--mini">
+            <div class="sidebar-card__label">Petunjuk Penggunaan</div>
+            <div class="sidebar-card__detail">
+              <span>• Klik polygon untuk detail luas</span>
               <span>• Gunakan checkbox untuk toggle layer</span>
+              <span>• Geser slider untuk atur transparansi</span>
               <span>• Ganti basemap di pojok kanan bawah</span>
               <span>• Scroll untuk zoom in/out</span>
             </div>
@@ -254,57 +333,129 @@
           </table>
         </div>
 
+        <!-- Ground Truth Summary -->
+        <div class="data-tab__section">
+          <div class="data-tab__title">Ground Truth & Data Splitting</div>
+          <div class="data-tab__subtitle">Ringkasan data sampel lapangan dan pembagian data training-testing</div>
+          
+          <div class="gt-grid">
+            <div class="gt-card">
+              <div class="gt-card__icon">📍</div>
+              <div class="gt-card__value">360</div>
+              <div class="gt-card__label">Total Titik Sampel (180 2023 & 180 2024)</div>
+            </div>
+            <div class="gt-card">
+              <div class="gt-card__icon">🌿</div>
+              <div class="gt-card__value">180</div>
+              <div class="gt-card__label">Sampel Vegetasi (90 per tahun)</div>
+            </div>
+            <div class="gt-card">
+              <div class="gt-card__icon">🏜️</div>
+              <div class="gt-card__value">180</div>
+              <div class="gt-card__label">Sampel Non-Vegetasi (90 per tahun)</div>
+            </div>
+            <div class="gt-card">
+              <div class="gt-card__icon">📊</div>
+              <div class="gt-card__value">70:30</div>
+              <div class="gt-card__label">Rasio Train:Test</div>
+            </div>
+            <div class="gt-card">
+              <div class="gt-card__icon">🎯</div>
+              <div class="gt-card__value">256</div>
+              <div class="gt-card__label">Data Training (71,1%)</div>
+            </div>
+            <div class="gt-card">
+              <div class="gt-card__icon">🧪</div>
+              <div class="gt-card__value">104</div>
+              <div class="gt-card__label">Data Testing (28,9%)</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Model Configuration -->
+        <div class="data-tab__section">
+          <div class="data-tab__title">Konfigurasi Model</div>
+          <div class="data-tab__subtitle">Parameter klasifikasi Random Forest di Google Earth Engine</div>
+          
+          <table class="data-table" style="max-width: 600px;">
+            <thead>
+              <tr>
+                <th>Parameter</th>
+                <th>Nilai</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Algoritma</td><td>Random Forest (ee.Classifier.smileRandomForest)</td></tr>
+              <tr><td>Jumlah Tree</td><td>100</td></tr>
+              <tr><td>Seed</td><td>42</td></tr>
+              <tr><td>Jumlah Fitur</td><td>10 (B2, B3, B4, B8, B11, B12, NDVI, NDMI, NDBI, BSI)</td></tr>
+              <tr><td>Data Training</td><td>256 sampel (71,1%)</td></tr>
+              <tr><td>Data Testing</td><td>104 sampel (28,9%)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
         <!-- Workflow Diagram -->
         <div class="data-tab__section">
           <div class="data-tab__title">Alur Kerja Analisis</div>
           <div class="data-tab__subtitle">Pipeline pengolahan dari citra mentah hingga WebGIS</div>
 
           <div class="workflow">
-            <div class="workflow-step">
+            <div class="workflow-step" tabindex="0" data-tooltip="Citra multispektral Sentinel-2 Level-2A (Surface Reflectance) dari koleksi COPERNICUS/S2_SR_HARMONIZED. 27 scene (2023) | 17 scene (2024).">
+              <div class="workflow-step__num">01</div>
               <div class="workflow-step__icon">🛰️</div>
               <div class="workflow-step__label">Sentinel-2</div>
             </div>
             <div class="workflow-arrow">→</div>
-            <div class="workflow-step">
+            <div class="workflow-step" tabindex="0" data-tooltip="Cloud masking (SCL + QA60), filtering awan ≤30%, komposit median musim kering (Jun–Okt), band selection B2-B12.">
+              <div class="workflow-step__num">02</div>
               <div class="workflow-step__icon">⚙️</div>
               <div class="workflow-step__label">Pre-processing</div>
             </div>
             <div class="workflow-arrow">→</div>
-            <div class="workflow-step">
+            <div class="workflow-step" tabindex="0" data-tooltip="360 titik sampel lapangan (180 titik 2023, 180 titik 2024: 90 vegetasi, 90 non-vegetasi per tahun) untuk training dan validasi.">
+              <div class="workflow-step__num">03</div>
               <div class="workflow-step__icon">📍</div>
               <div class="workflow-step__label">Ground Truth</div>
             </div>
             <div class="workflow-arrow">→</div>
-            <div class="workflow-step">
+            <div class="workflow-step" tabindex="0" data-tooltip="Stacking 10 fitur: 6 band spektral (B2, B3, B4, B8, B11, B12) + 4 indeks turunan (NDVI, NDMI, NDBI, BSI).">
+              <div class="workflow-step__num">04</div>
               <div class="workflow-step__icon">📐</div>
               <div class="workflow-step__label">Feature Stack</div>
             </div>
             <div class="workflow-arrow">→</div>
-            <div class="workflow-step">
+            <div class="workflow-step" tabindex="0" data-tooltip="Klasifikasi Random Forest dengan 100 decision trees, seed 42, split 70:30 (256 training, 104 testing).">
+              <div class="workflow-step__num">05</div>
               <div class="workflow-step__icon">🌲</div>
               <div class="workflow-step__label">Random Forest</div>
             </div>
             <div class="workflow-arrow">→</div>
-            <div class="workflow-step">
+            <div class="workflow-step" tabindex="0" data-tooltip="Evaluasi model pada 104 testing data: Accuracy 94,23%, Precision 97,96%, Recall 90,57%, F1 94,12%.">
+              <div class="workflow-step__num">06</div>
               <div class="workflow-step__icon">✅</div>
               <div class="workflow-step__label">Evaluasi</div>
             </div>
             <div class="workflow-arrow">→</div>
-            <div class="workflow-step">
+            <div class="workflow-step" tabindex="0" data-tooltip="Peta klasifikasi tutupan vegetasi untuk tahun 2023 dan 2024, dihasilkan dari model Random Forest yang sudah tervalidasi.">
+              <div class="workflow-step__num">07</div>
               <div class="workflow-step__icon">🗂️</div>
               <div class="workflow-step__label">Klasifikasi 2023 &amp; 2024</div>
             </div>
             <div class="workflow-arrow">→</div>
-            <div class="workflow-step">
+            <div class="workflow-step" tabindex="0" data-tooltip="Analisis perubahan (gain/loss) dengan membandingkan piksel klasifikasi 2023 vs 2024. Gain: 0→1, Loss: 1→0.">
+              <div class="workflow-step__num">08</div>
               <div class="workflow-step__icon">🔄</div>
               <div class="workflow-step__label">Change Analysis</div>
             </div>
             <div class="workflow-arrow">→</div>
-            <div class="workflow-step">
+            <div class="workflow-step" tabindex="0" data-tooltip="Visualisasi hasil analisis dalam bentuk WebGIS interaktif menggunakan Leaflet.js dengan 4 tab: Peta, Data, Evaluasi, Insight.">
+              <div class="workflow-step__num">09</div>
               <div class="workflow-step__icon">🌐</div>
               <div class="workflow-step__label">WebGIS</div>
             </div>
           </div>
+          <p class="workflow-hint">💡 Hover atau sentuh setiap tahap untuk melihat penjelasan detail</p>
         </div>
 
       </div>
@@ -315,33 +466,10 @@
     <div class="tab-panel" id="tab-eval" role="tabpanel">
       <div class="eval-tab">
 
-        <!-- Model Configuration -->
-        <div class="eval-section">
-          <div class="eval-section__title">Konfigurasi Model</div>
-          <div class="eval-section__subtitle">Parameter algoritma klasifikasi yang digunakan</div>
-
-          <table class="data-table" style="max-width: 600px;">
-            <thead>
-              <tr>
-                <th>Parameter</th>
-                <th>Nilai</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td>Algoritma</td><td>Random Forest</td></tr>
-              <tr><td>Jumlah Tree</td><td>100</td></tr>
-              <tr><td>Seed</td><td>42</td></tr>
-              <tr><td>Jumlah Fitur</td><td>10</td></tr>
-              <tr><td>Data Training</td><td>237 sampel</td></tr>
-              <tr><td>Data Testing</td><td>123 sampel</td></tr>
-            </tbody>
-          </table>
-        </div>
-
         <!-- Confusion Matrix -->
         <div class="eval-section">
           <div class="eval-section__title">Confusion Matrix</div>
-          <div class="eval-section__subtitle">Matriks perbandingan prediksi vs aktual pada data testing (123 sampel)</div>
+          <div class="eval-section__subtitle">Matriks perbandingan prediksi vs aktual pada data testing (104 sampel)</div>
 
           <div class="confusion-matrix">
             <!-- Header row -->
@@ -352,52 +480,74 @@
             <!-- Row 1: Aktual Non-Vegetasi -->
             <div class="cm-row-header">Aktual<br>Non-Vegetasi (0)</div>
             <div class="cm-cell cm-cell--tn">
-              56
-              <span class="cm-cell__sub">True Negative</span>
+              50
+              <span class="cm-cell__sub">True Negative (TN)</span>
             </div>
             <div class="cm-cell cm-cell--fp">
-              3
-              <span class="cm-cell__sub">False Positive</span>
+              1
+              <span class="cm-cell__sub">False Positive (FP)</span>
             </div>
 
             <!-- Row 2: Aktual Vegetasi -->
             <div class="cm-row-header">Aktual<br>Vegetasi (1)</div>
             <div class="cm-cell cm-cell--fn">
-              2
-              <span class="cm-cell__sub">False Negative</span>
+              5
+              <span class="cm-cell__sub">False Negative (FN)</span>
             </div>
             <div class="cm-cell cm-cell--tp">
-              62
-              <span class="cm-cell__sub">True Positive</span>
+              48
+              <span class="cm-cell__sub">True Positive (TP)</span>
             </div>
           </div>
         </div>
 
         <!-- Metric Cards -->
         <div class="eval-section">
-          <div class="eval-section__title">Metrik Performa</div>
+          <div class="eval-section__title">Metrik Performa (Kelas Target = 1 Vegetasi)</div>
           <div class="eval-section__subtitle">Hasil evaluasi kuantitatif model klasifikasi</div>
 
           <div class="metrics-grid">
             <div class="metric-card metric-card--accuracy">
               <div class="metric-card__label">Accuracy</div>
-              <div class="metric-card__value">95,93%</div>
-              <div class="metric-card__sub">(56+62) / 123</div>
+              <div class="metric-card__value">94,23%</div>
+              <div class="metric-card__sub">(50+48) / 104</div>
             </div>
             <div class="metric-card metric-card--precision">
               <div class="metric-card__label">Precision</div>
-              <div class="metric-card__value">95,38%</div>
-              <div class="metric-card__sub">62 / (62+3)</div>
+              <div class="metric-card__value">97,96%</div>
+              <div class="metric-card__sub">48 / (48+1)</div>
             </div>
             <div class="metric-card metric-card--recall">
               <div class="metric-card__label">Recall</div>
-              <div class="metric-card__value">96,88%</div>
-              <div class="metric-card__sub">62 / (62+2)</div>
+              <div class="metric-card__value">90,57%</div>
+              <div class="metric-card__sub">48 / (48+5)</div>
             </div>
             <div class="metric-card metric-card--f1">
               <div class="metric-card__label">F1-Score</div>
-              <div class="metric-card__value">96,12%</div>
+              <div class="metric-card__value">94,12%</div>
               <div class="metric-card__sub">2·(P·R)/(P+R)</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Training vs Testing -->
+        <div class="eval-section">
+          <div class="eval-section__title">Data Training vs Testing</div>
+          <div class="eval-section__subtitle">Pembagian data untuk pelatihan dan validasi model</div>
+          
+          <div class="split-visual">
+            <div class="split-bar">
+              <div class="split-bar__train" style="width:71.11%;">
+                <span>Training</span>
+                <strong>256 (71,1%)</strong>
+              </div>
+              <div class="split-bar__test" style="width:28.89%;">
+                <span>Testing</span>
+                <strong>104 (28,9%)</strong>
+              </div>
+            </div>
+            <div class="split-labels">
+              <span>Total: 360 sampel • Rasio 70:30 • Seed: 42</span>
             </div>
           </div>
         </div>
@@ -408,14 +558,51 @@
             <div class="interpretation__title">📝 Interpretasi Hasil Evaluasi</div>
             <p class="interpretation__text">
               Model Random Forest menunjukkan performa klasifikasi yang <strong>sangat baik</strong> 
-              dengan akurasi keseluruhan sebesar <strong>95,93%</strong>. Dari 123 data testing, 
-              model hanya melakukan kesalahan klasifikasi pada <strong>5 sampel</strong> — 
-              yaitu 3 sampel <em>False Positive</em> (non-vegetasi diklasifikasikan sebagai vegetasi) 
-              dan 2 sampel <em>False Negative</em> (vegetasi diklasifikasikan sebagai non-vegetasi). 
-              Nilai Precision (95,38%), Recall (96,88%), dan F1-Score (96,12%) yang tinggi dan seimbang 
-              mengkonfirmasi bahwa model ini <strong>layak digunakan</strong> untuk analisis perubahan 
-              tutupan vegetasi pada periode 2023–2024.
+              dengan akurasi keseluruhan sebesar <strong>94,23%</strong>. Dari 104 data testing, 
+              model hanya menghasilkan <strong>6 kesalahan klasifikasi</strong> — 
+              yaitu 1 sampel <em>False Positive</em> (non-vegetasi diklasifikasikan sebagai vegetasi) 
+              dan 5 sampel <em>False Negative</em> (vegetasi diklasifikasikan sebagai non-vegetasi). 
+              Jumlah FN yang lebih banyak dibandingkan FP menunjukkan model bersifat <strong>konservatif</strong>, 
+              serta nilai Precision (97,96%), Recall (90,57%), dan F1-Score (94,12%) mengkonfirmasi bahwa model 
+              <strong>sangat layak digunakan</strong> untuk analisis perubahan tutupan vegetasi pada periode 2023–2024.
             </p>
+          </div>
+        </div>
+
+        <!-- Error Pattern -->
+        <div class="eval-section">
+          <div class="interpretation">
+            <div class="interpretation__title">🔍 Pola Kesalahan Klasifikasi</div>
+            <p class="interpretation__text">
+              <strong>False Positive (1 sampel):</strong> Non-vegetasi (lahan terbuka atau pertanian baru ditanami) yang memiliki 
+              respons spektral mirip vegetasi hijau, umumnya terjadi pada piksel campuran di batas antara kebun dan lahan terbuka.
+            </p>
+            <p class="interpretation__text" style="margin-top: var(--space-3);">
+              <strong>False Negative (5 sampel):</strong> Area vegetasi bertutupan jarang, savana kering pada musim kemarau, 
+              maupun vegetasi di lereng yang nilainya mendekati lahan terbuka.
+            </p>
+          </div>
+        </div>
+
+        <!-- Limitations -->
+        <div class="eval-section">
+          <div class="content-block content-block--warning">
+            <div class="content-block__icon">⚠️</div>
+            <div class="content-block__title">Keterbatasan Model</div>
+            <ul class="content-block__list">
+              <li>
+                <strong>Ground truth dari interpretasi visual</strong> — sampel 360 titik diperoleh melalui interpretasi visual komposit true color citra Sentinel-2.
+              </li>
+              <li>
+                <strong>Cakupan sampel</strong> — 360 titik sampel memenuhi ketentuan minimum (300 titik), namun belum tentu merepresentasikan seluruh variasi tutupan lahan di Kabupaten Probolinggo seluas 1.696,17 km².
+              </li>
+              <li>
+                <strong>Resolusi spasial Sentinel-2 (10 meter)</strong> — masih memungkinkan terjadinya piksel campuran (mixed pixel) pada objek kecil atau batas antarkelas.
+              </li>
+              <li>
+                <strong>Variabilitas temporal</strong> — komposit median musim kering dapat terpengaruh oleh variasi fenologi tanaman pertanian dan perbedaan jumlah scene (27 scene pada 2023 vs 17 scene pada 2024).
+              </li>
+            </ul>
           </div>
         </div>
 
@@ -435,96 +622,134 @@
             <div class="insight-stat">
               <div class="insight-stat__icon">📈</div>
               <div class="insight-stat__label">Gain (Bertambah)</div>
-              <div class="insight-stat__value insight-stat__value--gain">21.348,44 Ha</div>
-              <div class="insight-stat__detail">213.484.400 m²<br>Area yang mengalami peningkatan vegetasi</div>
+              <div class="insight-stat__value insight-stat__value--gain">23.190,61 Ha</div>
+              <div class="insight-stat__detail">231.906.069 m² (231,91 km²)<br>Area yang mengalami peningkatan vegetasi</div>
             </div>
             <div class="insight-stat">
               <div class="insight-stat__icon">📉</div>
               <div class="insight-stat__label">Loss (Berkurang)</div>
-              <div class="insight-stat__value insight-stat__value--loss">9.062,11 Ha</div>
-              <div class="insight-stat__detail">90.621.123 m²<br>Area yang mengalami penurunan vegetasi</div>
+              <div class="insight-stat__value insight-stat__value--loss">11.647,25 Ha</div>
+              <div class="insight-stat__detail">116.472.471 m² (116,47 km²)<br>Area yang mengalami penurunan vegetasi</div>
             </div>
             <div class="insight-stat">
               <div class="insight-stat__icon">🌿</div>
               <div class="insight-stat__label">Tetap Vegetasi</div>
-              <div class="insight-stat__value insight-stat__value--stable">94.210,17 Ha</div>
-              <div class="insight-stat__detail">942.101.729 m²<br>Area vegetasi yang persisten</div>
+              <div class="insight-stat__value insight-stat__value--stable">78.170,63 Ha</div>
+              <div class="insight-stat__detail">781.706.320 m² (781,71 km²)<br>Area vegetasi yang persisten</div>
             </div>
             <div class="insight-stat">
               <div class="insight-stat__icon">🔄</div>
               <div class="insight-stat__label">Net Change</div>
-              <div class="insight-stat__value insight-stat__value--net">+12.286,33 Ha</div>
-              <div class="insight-stat__detail">+122.863.277 m²<br>Perubahan bersih (+11,90%)</div>
+              <div class="insight-stat__value insight-stat__value--net">+11.543,36 Ha</div>
+              <div class="insight-stat__detail">+115.433.599 m² (+115,43 km²)<br>Perubahan bersih (+12,85%)</div>
             </div>
           </div>
         </div>
 
-        <!-- Pola Perubahan -->
+        <!-- Answering 3 Main Questions -->
         <div class="insight-section">
-          <div class="content-block">
-            <div class="content-block__icon">🔍</div>
-            <div class="content-block__title">Pola Perubahan Vegetasi</div>
-            <p class="content-block__text">
-              Analisis perubahan tutupan vegetasi menunjukkan bahwa <strong>gain (penambahan vegetasi) 
-              secara signifikan lebih besar dari loss (pengurangan vegetasi)</strong> pada periode 
-              2023–2024. Dengan gain sebesar 21.348,44 Ha dibandingkan loss 9.062,11 Ha, terdapat 
-              net change positif sebesar +12.286,33 Ha — mengindikasikan <strong>tren peningkatan 
-              tutupan vegetasi secara keseluruhan</strong> di wilayah Kabupaten Probolinggo.
-            </p>
-            <p class="content-block__text" style="margin-top: var(--space-3);">
-              Temuan ini konsisten dengan proses pemulihan alami vegetasi pasca-kejadian kebakaran 
-              savana, dimana area yang sebelumnya terdegradasi mulai menunjukkan pertumbuhan kembali 
-              tutupan vegetasi dalam kurun waktu satu tahun.
-            </p>
+          <div class="insight-section__title">Menjawab Pertanyaan Utama Penelitian</div>
+          
+          <div class="qa-card">
+            <div class="qa-card__q">
+              <span class="qa-card__badge">Q1</span>
+              Apakah vegetasi di kawasan Bromo mengalami pertambahan atau penyusutan?
+            </div>
+            <div class="qa-card__a">
+              Tutupan vegetasi di Kabupaten Probolinggo mengalami <strong>pertambahan bersih (net gain)</strong> 
+              sebesar <strong>+115,43 km² (+11.543,36 hektar)</strong> atau <strong>+12,85%</strong> dari luas vegetasi 2023. 
+              Luas vegetasi meningkat dari 898,18 km² (89.817,88 Ha / 52,89% luas wilayah) pada 2023 menjadi 1.013,61 km² 
+              (101.361,24 Ha / 59,69%) pada 2024. Area gain (231,91 km² / 23.190,61 Ha) secara signifikan lebih besar dari area loss (116,47 km² / 11.647,25 Ha), 
+              mengindikasikan <strong>tren pemulihan vegetasi</strong> secara keseluruhan.
+            </div>
+          </div>
+
+          <div class="qa-card">
+            <div class="qa-card__q">
+              <span class="qa-card__badge">Q2</span>
+              Di mana perubahan terbesar terjadi?
+            </div>
+            <div class="qa-card__a">
+              Konsentrasi gain terbesar terlihat pada <strong>wilayah lereng dan bagian tengah kabupaten</strong>, 
+              terutama pada area savana yang sebelumnya terdampak kebakaran September 2023. Sementara itu, loss lebih 
+              tersebar di sekitar area pertanian dan tepi permukiman.
+            </div>
+            <button class="qa-card__map-btn" id="btn-lihat-peta" data-lat="-7.942" data-lng="112.953" data-zoom="13">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/>
+                <line x1="9" x2="9" y1="3" y2="18"/>
+                <line x1="15" x2="15" y1="6" y2="21"/>
+              </svg>
+              Lihat di Peta
+            </button>
+          </div>
+
+          <div class="qa-card">
+            <div class="qa-card__q">
+              <span class="qa-card__badge">Q3</span>
+              Seberapa dapat dipercaya hasilnya?
+            </div>
+            <div class="qa-card__a">
+              Hasil klasifikasi menunjukkan <strong>tingkat kepercayaan yang tinggi</strong> dengan akurasi keseluruhan 
+              <strong>94,23%</strong>, Precision 97,96%, Recall 90,57%, dan F1-Score 94,12%. Dari 104 data testing, hanya 
+              6 sampel yang salah diklasifikasi (1 False Positive dan 5 False Negative). Precision yang lebih tinggi daripada Recall (97,96% vs 90,57%) mengindikasikan model bersifat konservatif.
+            </div>
           </div>
         </div>
 
-        <!-- Potensi Penggunaan -->
+        <!-- Possible Causes -->
+        <div class="insight-section">
+          <div class="content-block">
+            <div class="content-block__icon">🔍</div>
+            <div class="content-block__title">Kemungkinan Penyebab Perubahan</div>
+            <p class="content-block__text" style="margin-bottom: var(--space-3); font-style: italic; color: var(--text-tertiary);">
+              Catatan: penjelasan di bawah merupakan interpretasi berdasarkan konteks spasial dan temporal, bukan hubungan sebab-akibat yang telah diuji.
+            </p>
+            <ul class="content-block__list">
+              <li>Pemulihan alami vegetasi pasca-kebakaran savana Bromo September 2023</li>
+              <li>Perbedaan curah hujan antartahun yang mendukung pertumbuhan vegetasi</li>
+              <li>Siklus tanam pertanian lahan kering</li>
+              <li>Perbedaan jumlah scene komposit (27 scene pada 2023 berbanding 17 scene pada 2024)</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Recommendations -->
         <div class="insight-section">
           <div class="content-block">
             <div class="content-block__icon">🎯</div>
-            <div class="content-block__title">Potensi Penggunaan Hasil</div>
+            <div class="content-block__title">Potensi Penggunaan & Rekomendasi</div>
             <ul class="content-block__list">
               <li>
-                <strong>Monitoring pemulihan ekosistem pasca-kebakaran</strong> — hasil klasifikasi 
-                change detection dapat digunakan untuk mengevaluasi sejauh mana ekosistem savana 
+                <strong>Monitoring pemulihan ekosistem pasca-kebakaran</strong> — mengevaluasi sejauh mana ekosistem savana 
                 Bromo telah pulih setelah kejadian kebakaran September 2023.
               </li>
               <li>
                 <strong>Perencanaan konservasi kawasan penyangga taman nasional</strong> — 
-                identifikasi area gain dan loss membantu prioritisasi wilayah yang memerlukan 
-                intervensi konservasi lebih intensif di kawasan penyangga TNBTS.
+                identifikasi area gain dan loss membantu prioritisasi wilayah intervensi di kawasan penyangga TNBTS.
               </li>
               <li>
                 <strong>Dukungan kebijakan tata ruang</strong> — data perubahan tutupan vegetasi 
-                spasial dapat menjadi basis informasi bagi pemerintah daerah dalam menyusun 
-                kebijakan pemanfaatan dan pengendalian ruang di Kabupaten Probolinggo.
+                spasial sebagai dasar bagi Bappeda, DLH, dan BPBD Kabupaten Probolinggo.
+              </li>
+              <li>
+                <strong>Pemantauan berkala multi-temporal</strong> — menggunakan citra Sentinel-2 
+                dari periode berikutnya secara kontinu.
               </li>
             </ul>
           </div>
         </div>
 
-        <!-- Keterbatasan -->
+        <!-- Limitations -->
         <div class="insight-section">
           <div class="content-block content-block--warning">
             <div class="content-block__icon">⚠️</div>
             <div class="content-block__title">Keterbatasan Analisis</div>
             <ul class="content-block__list">
-              <li>
-                <strong>Resolusi spasial Sentinel-2 (10 meter)</strong> — meskipun cukup baik 
-                untuk analisis skala kabupaten, resolusi ini mungkin tidak memadai untuk mendeteksi 
-                perubahan vegetasi pada area yang sangat kecil atau sempit.
-              </li>
-              <li>
-                <strong>Kemungkinan piksel campuran (mixed pixel)</strong> — pada batas antara 
-                tutupan vegetasi dan non-vegetasi, satu piksel dapat mengandung campuran dua kelas 
-                sehingga berpotensi menimbulkan kesalahan klasifikasi.
-              </li>
-              <li>
-                <strong>Ground truth terbatas</strong> — data sampel lapangan yang digunakan untuk 
-                training dan testing terbatas pada titik-titik yang diambil dan mungkin tidak 
-                merepresentasikan seluruh variasi kondisi di lapangan secara sempurna.
-              </li>
+              <li>Ground truth diperoleh melalui interpretasi visual komposit true color citra Sentinel-2</li>
+              <li>360 titik sampel belum tentu merepresentasikan seluruh variasi wilayah seluas 1.696,17 km²</li>
+              <li>Resolusi spasial Sentinel-2 (10 meter) masih memungkinkan mixed pixel pada batas tutupan</li>
+              <li>Komposit median musim kering meredam variasi kondisi vegetasi intra-annual</li>
             </ul>
           </div>
         </div>

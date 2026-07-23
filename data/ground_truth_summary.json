@@ -1,0 +1,31 @@
+{
+  "sumber": "Interpretasi visual komposit true color citra Sentinel-2 (2023 & 2024)",
+  "total_titik": 360,
+  "titik_per_tahun": 180,
+  "kelas": [
+    {
+      "id": 1,
+      "nama": "Vegetasi",
+      "jumlah_sampel_2023": 90,
+      "jumlah_sampel_2024": 90,
+      "total_sampel": 180,
+      "deskripsi": "Hutan pegunungan, kebun, pertanian lahan kering, sawah, dan savana"
+    },
+    {
+      "id": 0,
+      "nama": "Non-Vegetasi",
+      "jumlah_sampel_2023": 90,
+      "jumlah_sampel_2024": 90,
+      "total_sampel": 180,
+      "deskripsi": "Badan air, laut, permukiman/terbangun, pasir vulkanik Bromo, lahan terbuka, jaringan jalan"
+    }
+  ],
+  "split": {
+    "metode": "randomColumn() split per observasi",
+    "rasio": "70:30",
+    "seed": 42,
+    "training": 256,
+    "testing": 104
+  },
+  "catatan": "Seluruh 360 titik sampel disebar merata di seluruh Kabupaten Probolinggo (pesisir, tengah, barat, timur, dan pegunungan selatan). Setiap tahun ditandai di atas komposit tahunnya sendiri."
+}

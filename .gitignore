@@ -19,3 +19,6 @@ Thumbs.db
 *.tif
 *.zip
 __pycache__/
+# Kecualikan raster klasifikasi (ukuran kecil, wajib ada di repo)
+!results/RF_Classification_2023.tif
+!results/RF_Classification_2024.tif

@@ -1,0 +1,44 @@
+{
+  "wilayah": "Kabupaten Probolinggo",
+  "objek_target": "Vegetasi",
+  "periode": "2023–2024",
+  "luas_wilayah_ha": 169616.65,
+  "luas_wilayah_km2": 1696.17,
+  "vegetasi_2023": {
+    "luas_km2": 898.18,
+    "luas_ha": 89817.88,
+    "luas_m2": 898178791,
+    "persen_wilayah": 52.89
+  },
+  "vegetasi_2024": {
+    "luas_km2": 1013.61,
+    "luas_ha": 101361.24,
+    "luas_m2": 1013612390,
+    "persen_wilayah": 59.69
+  },
+  "gain": {
+    "luas_km2": 231.91,
+    "luas_ha": 23190.61,
+    "luas_m2": 231906069,
+    "deskripsi": "Area yang berubah dari non-vegetasi (2023) menjadi vegetasi (2024)"
+  },
+  "loss": {
+    "luas_km2": 116.47,
+    "luas_ha": 11647.25,
+    "luas_m2": 116472471,
+    "deskripsi": "Area yang berubah dari vegetasi (2023) menjadi non-vegetasi (2024)"
+  },
+  "tetap_vegetasi": {
+    "luas_km2": 781.71,
+    "luas_ha": 78170.63,
+    "luas_m2": 781706320,
+    "deskripsi": "Area vegetasi yang persisten pada kedua periode"
+  },
+  "net_change": {
+    "luas_km2": 115.43,
+    "luas_ha": 11543.36,
+    "luas_m2": 115433599,
+    "persen_relatif": 12.85,
+    "arah": "positif"
+  }
+}

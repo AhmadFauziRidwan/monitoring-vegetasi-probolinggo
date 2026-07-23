@@ -1,0 +1,45 @@
+{
+  "koleksi_citra": "COPERNICUS/S2_SR_HARMONIZED",
+  "sumber_batas": "FAO GAUL 2015 Level-2 (Kab. Probolinggo)",
+  "sistem_koordinat": "EPSG:4326",
+  "rentang_bulan": "Juni s/d Oktober",
+  "periode_2023": {
+    "mulai": "2023-06-01",
+    "akhir": "2023-10-30",
+    "jumlah_scene": 27
+  },
+  "periode_2024": {
+    "mulai": "2024-06-01",
+    "akhir": "2024-10-30",
+    "jumlah_scene": 17
+  },
+  "cloud_masking": {
+    "metode": "SCL (buang kelas 1, 3, 8, 9, 10, 11) + QA60 (bit 10 & 11) + focalMin 1 piksel",
+    "ambang_awan": "30%"
+  },
+  "komposit": "Median",
+  "resolusi": "10 meter",
+  "band": ["B2", "B3", "B4", "B8", "B11", "B12"],
+  "indeks": [
+    {
+      "nama": "NDVI",
+      "formula": "(B8 - B4) / (B8 + B4)",
+      "deskripsi": "Indeks kerapatan vegetasi (penciri kelas target)"
+    },
+    {
+      "nama": "NDMI",
+      "formula": "(B8 - B11) / (B8 + B11)",
+      "deskripsi": "Indeks kelembapan/kandungan air vegetasi"
+    },
+    {
+      "nama": "NDBI",
+      "formula": "(B11 - B8) / (B11 + B8)",
+      "deskripsi": "Indeks lahan terbangun/non-vegetasi"
+    },
+    {
+      "nama": "BSI",
+      "formula": "((B11 + B4) - (B8 + B2)) / ((B11 + B4) + (B8 + B2))",
+      "deskripsi": "Indeks lahan gundul/tanah tersingkap"
+    }
+  ]
+}

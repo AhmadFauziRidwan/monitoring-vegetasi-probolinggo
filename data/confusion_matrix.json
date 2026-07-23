@@ -1,0 +1,28 @@
+{
+  "model": "Random Forest",
+  "jumlah_tree": 100,
+  "seed": 42,
+  "jumlah_fitur": 10,
+  "fitur": ["B2", "B3", "B4", "B8", "B11", "B12", "NDVI", "NDMI", "NDBI", "BSI"],
+  "split_ratio": "70:30",
+  "total_sampel": 360,
+  "training": 256,
+  "testing": 104,
+  "matrix": {
+    "TN": 50,
+    "FP": 1,
+    "FN": 5,
+    "TP": 48
+  },
+  "metrik": {
+    "accuracy": 94.23,
+    "precision": 97.96,
+    "recall": 90.57,
+    "f1_score": 94.12
+  },
+  "interpretasi": "Evaluasi dilakukan menggunakan 104 sampel data testing yang tidak dilibatkan dalam pelatihan. Model Random Forest menghasilkan akurasi keseluruhan sebesar 94,23%, Precision 97,96%, Recall 90,57%, dan F1-Score 94,12%. Dari 104 data testing, model hanya menghasilkan 1 False Positive (FP) dan 5 False Negative (FN). Jumlah FN lebih banyak dibandingkan FP, menunjukkan model bersifat konservatif dan layak digunakan untuk analisis perubahan tutupan vegetasi antartahun.",
+  "pola_error": {
+    "false_positive": "Area non-vegetasi yang diprediksi sebagai vegetasi (1 sampel), umumnya terjadi pada objek dengan karakteristik spektral mirip vegetasi seperti lahan pertanian yang baru ditanami, semak jarang di sekitar permukiman, atau piksel campuran pada batas kebun dan lahan terbuka.",
+    "false_negative": "Area vegetasi yang diprediksi sebagai non-vegetasi (5 sampel), cenderung terjadi pada vegetasi bertutupan jarang, savana kering pada musim kemarau, maupun vegetasi di lereng yang nilainya mendekati lahan terbuka."
+  }
+}

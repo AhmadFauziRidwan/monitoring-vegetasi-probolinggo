@@ -1,8 +1,8 @@
-# Monitoring Perubahan Tutupan Vegetasi Kawasan Bromo, Kabupaten Probolinggo (2023–2024)
+# Monitoring Perubahan Tutupan Vegetasi Kawasan Bromo
 
-Proyek akhir (UAS) mata kuliah **Kapita Selekta Sistem Informasi (GIS)** — Program Studi Sistem Informasi, Universitas Bakrie, Semester 6 TA 2025/2026.
+**Pemetaan perubahan tutupan vegetasi di Kabupaten Probolinggo, Jawa Timur, periode 2023–2024 menggunakan Sentinel-2, Random Forest, dan WebGIS interaktif.**
 
-Proyek ini memetakan perubahan tutupan vegetasi di Kabupaten Probolinggo, Jawa Timur, antara tahun 2023 dan 2024 menggunakan citra **Sentinel-2 Surface Reflectance Harmonized**, klasifikasi **Random Forest** pada Google Earth Engine, evaluasi **APRF** (Accuracy, Precision, Recall, F1-score), serta penyajian hasil dalam **WebGIS interaktif**.
+Proyek akhir (UAS) mata kuliah **Kapita Selekta Sistem Informasi (GIS)** dan **Maha Data** — Program Studi Sistem Informasi, Universitas Bakrie, Semester 6 Tahun Akademik 2025/2026.
 
 ---
 
@@ -10,29 +10,38 @@ Proyek ini memetakan perubahan tutupan vegetasi di Kabupaten Probolinggo, Jawa T
 
 | Komponen | Tautan |
 | --- | --- |
-| WebGIS interaktif | `[ISI: https://…]` |
-| Laporan akhir (PDF) | [report/Laporan_Kelompok10_Bromo.pdf](report/) |
-| Data & hasil berukuran besar | `[ISI: tautan Google Drive]` |
+| **WebGIS interaktif** | `[ISI: https://…]` |
+| **Laporan akhir (PDF)** | [report/Laporan_Kelompok10_Bromo.pdf](https://docs.google.com/document/d/1zjrX5uBQgGvPJ_wozfPmrMRlA3PtTKpMNdeZ8BMBGrc/edit?usp=sharing) |
+| **Data & hasil berukuran besar** | [Google Drive](https://drive.google.com/drive/folders/1Zyx4AGdo0ZvqpYDMLAdsrIQIllTrvSxF) |
+
+> Berkas komposit Sentinel-2 (GeoTIFF, ±340 MB per tahun) tidak disertakan di repository ini karena melebihi batas ukuran GitHub, dan disediakan melalui tautan Google Drive di atas.
 
 ---
 
-## Informasi Proyek
+## Tentang Proyek
+
+### Latar Belakang
+
+Kabupaten Probolinggo mencakup sebagian kawasan Taman Nasional Bromo Tengger Semeru — wilayah dengan gradien ketinggian 0–2.500 mdpl yang menghasilkan pola tutupan lahan beragam, mulai dari sawah dataran rendah, pertanian lahan kering di lereng, savana dan hutan pegunungan, hingga hamparan pasir vulkanik di kaldera. Musim kemarau yang tegas (Juni–Oktober) memberi ketersediaan citra satelit yang relatif bersih awan, namun sekaligus meningkatkan risiko kebakaran vegetasi, sebagaimana kebakaran savana Bromo pada September 2023.
+
+### Pertanyaan Penelitian
+
+> Apakah tutupan vegetasi di Kabupaten Probolinggo mengalami penyusutan atau pertambahan antara tahun 2023 dan 2024, di mana perubahan terbesar terjadi, dan seberapa dapat dipercaya hasil klasifikasinya?
+
+### Informasi Umum
 
 | Item | Keterangan |
 | --- | --- |
-| Wilayah studi | Kabupaten Probolinggo (Kawasan Bromo), Jawa Timur |
-| Luas wilayah | ± 1.696,17 km², 24 kecamatan |
-| Objek target | Vegetasi (kelas 1 = vegetasi, kelas 0 = non-vegetasi) |
-| Periode perbandingan | Komposit 2023 vs 2024 |
-| Sumber citra | COPERNICUS/S2_SR_HARMONIZED |
-| Batas administrasi | FAO GAUL 2015 Level-2, EPSG:4326 |
-| Model | Random Forest, 100 trees, seed 42, 10 fitur |
+| **Wilayah studi** | Kabupaten Probolinggo (Kawasan Bromo), Jawa Timur |
+| **Luas wilayah** | ± 1.696,17 km² · 24 kecamatan · 325 desa · 5 kelurahan |
+| **Objek target** | **Vegetasi** — kelas 1 = vegetasi, kelas 0 = bukan vegetasi |
+| **Periode perbandingan** | Komposit 2023 vs 2024 (Juni–Oktober) |
+| **Sumber citra** | COPERNICUS/S2_SR_HARMONIZED (Sentinel-2 SR Harmonized) |
+| **Batas administrasi** | FAO GAUL 2015 Level-2, EPSG:4326 |
+| **Model** | Random Forest — 100 trees, seed 42, 10 fitur |
+| **Resolusi analisis** | 10 meter |
 
-### Pertanyaan Proyek
-
-> Apakah tutupan vegetasi di Kabupaten Probolinggo mengalami penyusutan atau pertambahan
-> antara tahun 2023 dan 2024, di mana perubahan terbesar terjadi, dan seberapa dapat
-> dipercaya hasil klasifikasinya?
+> **Catatan cakupan.** Analisis ini memetakan perubahan tutupan vegetasi antartahun secara umum, bukan area terbakar secara spesifik. Komposit median sepanjang Juni–Oktober meredam sinyal peristiwa tunggal, sehingga kebakaran September 2023 diperlakukan sebagai konteks, bukan objek yang dipetakan.
 
 ---
 
@@ -40,40 +49,42 @@ Proyek ini memetakan perubahan tutupan vegetasi di Kabupaten Probolinggo, Jawa T
 
 | Nama | Peran | Kontribusi |
 | --- | --- | --- |
-| Hosanna Jobel | Anggota 1 | Penetapan wilayah & objek target, profil wilayah, rumusan masalah, batas administrasi, komposit Sentinel-2 2023 & 2024, tabel parameter preprocessing, pembuatan 360 titik ground truth |
-| Ahmad Fauzi Ridwan | Anggota 2 | WebGIS empat tab, integrasi layer GeoJSON, legenda & popup, pengelolaan repository |
-| Muhammad Hadi | Anggota 3 | Feature stack 2023 & 2024, ekstraksi sampel, split 70:30 dengan seed tetap, training & testing dataset |
-| Rizka Azizah Salma | Anggota 4 | Pelatihan model Random Forest, confusion matrix, perhitungan APRF, interpretasi kesalahan model |
-| Vanessia G. Tumbel | Anggota 5 | Klasifikasi raster 2023 & 2024, perhitungan luas, change map, gain/loss/net change, export GeoJSON |
+| **Hosanna Jobel** | Anggota 1 — Kapita Selekta | Penetapan wilayah dan objek target, profil wilayah, rumusan masalah, batas administrasi, komposit Sentinel-2 2023 & 2024, tabel parameter preprocessing, pembuatan 360 titik ground truth |
+| **Ahmad Fauzi Ridwan** | Anggota 2 — Kapita Selekta | Pembangunan WebGIS empat tab, integrasi layer GeoJSON, legenda dan popup, pengelolaan repository GitHub |
+| **Muhammad Hadi** | Anggota 3 — Maha Data | Feature stack 2023 & 2024, ekstraksi nilai fitur, pembagian data training–testing 70:30 dengan seed tetap, export dataset |
+| **Rizka Azizah Salma** | Anggota 4 — Maha Data | Pelatihan model Random Forest, confusion matrix, perhitungan APRF, change map, perhitungan gain/loss/net change |
+| **Vanessia Gloriana Tumbel** | Anggota 5 — Kapita Selekta | Interpretasi kesalahan model, klasifikasi raster 2023 & 2024, perhitungan luas dan persentase, export GeoJSON |
 
 ---
 
 ## Ringkasan Hasil
 
-### Evaluasi Model (123 data testing)
+### Evaluasi Model (104 data testing)
 
 | Metrik | Nilai |
 | --- | --- |
-| Accuracy | 95,93 % |
-| Precision (kelas 1) | 95,38 % |
-| Recall (kelas 1) | 96,88 % |
-| F1-score (kelas 1) | 96,12 % |
+| Accuracy | 94,23 % |
+| Precision (kelas target = 1) | 97,96 % |
+| Recall (kelas target = 1) | 90,57 % |
+| F1-score (kelas target = 1) | 94,12 % |
 
-Confusion matrix: TN = 56, FP = 3, FN = 2, TP = 62.
+Confusion matrix: **TN = 50 · FP = 1 · FN = 5 · TP = 48**
+
+Jumlah *False Negative* lebih banyak daripada *False Positive*, menunjukkan model bersifat konservatif — cenderung menghindari kesalahan mengklasifikasikan lahan non-vegetasi sebagai vegetasi, dengan konsekuensi beberapa area vegetasi bertutupan jarang tidak terdeteksi.
 
 ### Perubahan Tutupan Vegetasi
 
 | Kategori | Luas |
 | --- | --- |
-| Vegetasi 2023 | 1.032,72 km² (60,81 % wilayah) |
-| Vegetasi 2024 | 1.155,59 km² (68,05 % wilayah) |
-| Gain (0 → 1) | 213,48 km² |
-| Loss (1 → 0) | 90,62 km² |
-| Tetap vegetasi (1 → 1) | 942,10 km² |
-| Net change | +122,86 km² |
-| Persentase perubahan | +11,90 % terhadap luas vegetasi 2023 |
+| Vegetasi 2023 | 898,18 km² (52,89 % wilayah) |
+| Vegetasi 2024 | 1.013,61 km² (59,69 % wilayah) |
+| Gain (0 → 1) | 231,91 km² |
+| Loss (1 → 0) | 116,47 km² |
+| Tetap vegetasi (1 → 1) | 781,71 km² |
+| **Net change** | **+115,43 km²** |
+| **Persentase perubahan** | **+12,85 %** terhadap luas vegetasi 2023 |
 
-Tutupan vegetasi mengalami **pertambahan bersih** pada periode 2023–2024.
+**Kesimpulan:** tutupan vegetasi mengalami **pertambahan bersih** pada periode 2023–2024. Konsentrasi *gain* terbesar berada di wilayah lereng dan bagian tengah kabupaten, sedangkan *loss* lebih tersebar di sekitar area pertanian dan tepi permukiman.
 
 ---
 
@@ -81,34 +92,34 @@ Tutupan vegetasi mengalami **pertambahan bersih** pada periode 2023–2024.
 
 ### Online
 
-Buka tautan WebGIS pada tabel [Tautan](#tautan) di atas melalui browser mana pun.
+Buka tautan WebGIS pada tabel [Tautan](#tautan) di atas melalui browser mana pun. Tidak diperlukan instalasi.
 
-### Menjalankan secara lokal
+### Menjalankan Secara Lokal
 
-WebGIS memuat file GeoJSON melalui `fetch()`, sehingga **tidak bisa** dibuka dengan
-klik dua kali pada `index.html` (akan diblokir kebijakan CORS browser).
-Jalankan lewat server lokal:
+WebGIS memuat berkas GeoJSON melalui `fetch()`, sehingga **tidak dapat** dibuka dengan klik dua kali pada `index.html` — permintaan akan diblokir oleh kebijakan CORS browser. Jalankan melalui server lokal:
 
 ```bash
-# clone repository
+# 1. Clone repository
 git clone https://github.com/[USERNAME]/[NAMA-REPO].git
 cd [NAMA-REPO]
 
-# jalankan server lokal (pilih salah satu)
-python -m http.server 8000        # Python 3
-npx serve .                       # Node.js
+# 2. Jalankan server lokal dari folder ROOT repository (pilih salah satu)
+python -m http.server 8000      # Python 3
+npx serve .                     # Node.js
 ```
 
-Lalu buka `http://localhost:8000` di browser.
+Lalu buka **`http://localhost:8000`** di browser. Halaman akan otomatis dialihkan ke WebGIS.
+
+> **Penting:** server harus dijalankan dari folder **root** repository, bukan dari dalam folder `webgis/`. Berkas GeoJSON berada di `data/` pada level root, sehingga menjalankan server dari dalam `webgis/` akan membuat seluruh layer peta gagal dimuat.
 
 ### Struktur WebGIS
 
 | Tab | Isi |
 | --- | --- |
-| **Tab 1 — Peta Hasil** | Basemap, batas kabupaten, target 2023, target 2024, gain, loss, legenda, layer control, popup informasi |
-| **Tab 2 — Data & Proses** | Sumber data, periode, cloud masking, komposit, band & indeks, ground truth, split, seed, jumlah trees, diagram alur |
-| **Tab 3 — Evaluasi Model** | Jumlah data training & testing, confusion matrix, APRF, interpretasi FP/FN, keterbatasan model |
-| **Tab 4 — Insight Hasil** | Ringkasan luas & perubahan, lokasi perubahan terbesar, pola distribusi, kemungkinan penyebab, rekomendasi |
+| **Tab 1 — Peta Hasil** | Basemap, batas Kabupaten Probolinggo, layer target vegetasi 2023, target vegetasi 2024, gain, dan loss; dilengkapi legenda, layer control, zoom/pan, serta popup informasi berisi nama wilayah, objek target, periode, luas, dan persentase perubahan |
+| **Tab 2 — Data & Proses** | Sumber data, periode komposit, metode cloud masking, metode komposit, daftar band dan indeks, ground truth, skema split, seed, jumlah trees, serta diagram alur pengolahan data |
+| **Tab 3 — Evaluasi Model** | Jumlah data training (256) dan testing (104), confusion matrix, nilai Accuracy/Precision/Recall/F1-score, interpretasi FP dan FN, serta keterbatasan model |
+| **Tab 4 — Insight Hasil** | Ringkasan luas dan perubahan, lokasi perubahan terbesar, pola distribusi, kemungkinan penyebab, potensi penggunaan hasil, rekomendasi lanjutan, dan keterbatasan |
 
 ---
 
@@ -116,60 +127,60 @@ Lalu buka `http://localhost:8000` di browser.
 
 ```
 .
-├── README.md                  Dokumen ini
-├── index.html                 Pengalih ke webgis/index.html
+├── README.md                       Dokumen ini
+├── index.html                      Halaman pengalih ke webgis/index.html
+├── .gitignore
 │
-├── gee/                       Skrip Google Earth Engine
-│   ├── 01_wilayah_komposit.js       Batas administrasi, komposit Sentinel-2, tabel parameter
-│   ├── 02_feature_groundtruth.js    Feature stack, ground truth, split 70:30
-│   └── 03_model_klasifikasi.js      Random Forest, evaluasi, change map, export GeoJSON
+├── gee/                            Skrip Google Earth Engine
+│   └── UAS_K10_GEE_Soal1-3.js      Pipeline lengkap: komposit, feature stack,
+│                                   ground truth, split, Random Forest, evaluasi,
+│                                   change map, dan export GeoJSON
 │
-├── webgis/                    Aplikasi WebGIS
-│   ├── index.html                   Halaman landing
-│   ├── dashboard.html               Dashboard empat tab
-│   ├── css/                         variables.css, landing.css, dashboard.css
-│   ├── js/                          landing.js, dashboard.js
-│   └── assets/                      Logo dan gambar
+├── webgis/                         Aplikasi WebGIS
+│   ├── index.html                  Halaman landing
+│   ├── dashboard.html              Dashboard empat tab
+│   ├── css/                        variables.css, landing.css, dashboard.css
+│   ├── js/                         landing.js, dashboard.js
+│   └── assets/                     Logo dan gambar pendukung
 │
-├── data/                      Data spasial (GeoJSON)
-│   ├── batas_probolinggo.geojson
-│   ├── Target_2023.geojson
-│   ├── Target_2024.geojson
-│   ├── Gain_2023_2024.geojson
-│   └── Loss_2023_2024.geojson
+├── data/                           Data spasial (GeoJSON)
+│   ├── batas_probolinggo.geojson   Batas Kabupaten Probolinggo
+│   ├── groundtruth_k10.geojson     360 titik ground truth (atribut class, year)
+│   ├── Target_2023.geojson         Poligon vegetasi 2023
+│   ├── Target_2024.geojson         Poligon vegetasi 2024
+│   ├── Gain_2023_2024.geojson      Poligon perubahan 0 → 1
+│   └── Loss_2023_2024.geojson      Poligon perubahan 1 → 0
 │
-├── results/                   Keluaran analisis
-│   ├── peta_klasifikasi_2023.png
-│   ├── peta_klasifikasi_2024.png
-│   ├── change_map_2023_2024.png
-│   └── confusion_matrix.png
+├── results/                        Keluaran analisis
+│   ├── RF_Classification_2023.tif  Raster klasifikasi biner 2023
+│   ├── RF_Classification_2024.tif  Raster klasifikasi biner 2024
 │
-└── report/                    Laporan akhir
+└── report/                         Laporan akhir
     └── Laporan_Kelompok10_Bromo.pdf
 ```
 
 ---
 
-## Metodologi Singkat
+## Metodologi
 
 ```
 Sentinel-2 SR Harmonized
         ↓
-Preprocessing  (cloud masking SCL + QA60, komposit median, clip batas kabupaten)
+Preprocessing        cloud masking SCL + QA60, komposit median, clip batas kabupaten
         ↓
-Feature stack  (B2, B3, B4, B8, B11, B12 + NDVI, NDMI, NDBI, BSI)
+Feature stack        B2, B3, B4, B8, B11, B12 + NDVI, NDMI, NDBI, BSI  (10 fitur)
         ↓
-Ground truth   (360 titik: 90 per kombinasi kelas × tahun)
+Ground truth         360 titik manual — 90 per kombinasi kelas × tahun
         ↓
-Split 70:30    (seed 42)
+Split 70:30          seed 42 → 256 training / 104 testing
         ↓
-Random Forest  (100 trees)
+Random Forest        100 trees, satu model untuk kedua tahun
         ↓
-Evaluasi APRF  (data testing)
+Evaluasi APRF        hanya menggunakan data testing
         ↓
 Klasifikasi raster biner 2023 & 2024
         ↓
-Change map     (0→0, gain 0→1, loss 1→0, 1→1)
+Change map           0→0 · gain 0→1 · loss 1→0 · 1→1
         ↓
 Vektorisasi GeoJSON  →  WebGIS
 ```
@@ -178,8 +189,9 @@ Vektorisasi GeoJSON  →  WebGIS
 
 | Parameter | Nilai |
 | --- | --- |
-| Koleksi | COPERNICUS/S2_SR_HARMONIZED |
+| Koleksi citra | COPERNICUS/S2_SR_HARMONIZED |
 | Rentang bulan | Juni – Oktober |
+| Tanggal komposit | 2023-06-01 s/d 2023-10-30 · 2024-06-01 s/d 2024-10-30 |
 | Cloud masking | SCL (buang kelas 1, 3, 8, 9, 10, 11) + QA60 (bit 10 & 11) + focalMin 1 piksel |
 | Ambang awan per-scene | 30 % |
 | Metode komposit | Median |
@@ -187,31 +199,30 @@ Vektorisasi GeoJSON  →  WebGIS
 | CRS | EPSG:4326 |
 | Jumlah scene | 27 (2023) · 17 (2024) |
 
+### Ground Truth
+
+360 titik dibuat **manual** melalui interpretasi visual komposit true color pada tahun yang bersesuaian — bukan dari hasil klasifikasi — dengan komposisi seimbang: 90 titik untuk setiap kombinasi kelas × tahun. Titik disebar merata ke seluruh kabupaten (utara pesisir, tengah, timur, barat, dan selatan pegunungan). Kelas non-vegetasi mencakup beberapa jenis objek: badan air dan laut, area terbangun, pasir vulkanik kaldera Bromo, lahan terbuka, serta jaringan jalan.
+
 ---
 
-## Cara Menjalankan Ulang Analisis
+## Menjalankan Ulang Analisis
 
 1. Buka [Google Earth Engine Code Editor](https://code.earthengine.google.com).
-2. Jalankan skrip pada folder `gee/` secara berurutan (01 → 02 → 03).
-3. Untuk skrip 02 dan 03, unggah `data/groundtruth_k10.csv` sebagai Asset GEE
-   (Assets → NEW → CSV file, kolom `longitude` dan `latitude`), lalu sesuaikan
-   path asset pada bagian atas skrip.
-4. Jalankan task export pada tab **Tasks** untuk menghasilkan GeoJSON.
-5. Salin hasil GeoJSON ke folder `data/`.
+2. Unggah `data/groundtruth_k10.geojson` sebagai Asset GEE (**Assets → NEW → Table Upload**), atau gunakan blok *geometry imports* yang telah disertakan pada skrip.
+3. Tempel isi `gee/UAS_K10_GEE_Soal1-3.js` ke editor, sesuaikan path asset ground truth pada bagian pengaturan, lalu klik **Run**.
+4. Periksa Console untuk rekap ground truth, hasil split, confusion matrix, APRF, luas, dan analisis perubahan.
+5. Jalankan task export pada tab **Tasks** untuk menghasilkan GeoJSON dan raster klasifikasi.
+6. Salin hasil GeoJSON ke folder `data/`.
 
-> **Catatan reproducibility.** Nilai `randomColumn()` pada Google Earth Engine
-> bergantung pada ID fitur, sehingga membangun ulang koleksi ground truth dengan
-> cara berbeda dapat menghasilkan pembagian training/testing yang sedikit berbeda
-> meskipun seed sama. Hasil pada laporan menggunakan pembagian 237 training dan
-> 123 testing.
+> **Catatan reproducibility.** Nilai `randomColumn()` pada Google Earth Engine dihitung dari ID fitur, sehingga membangun ulang koleksi ground truth dengan cara berbeda (misalnya melalui unggahan asset baru) dapat menghasilkan pembagian training/testing yang sedikit berbeda meskipun seed sama. Hasil pada laporan ini menggunakan pembagian **256 training / 104 testing** dengan `seed = 42`.
 
 ---
 
 ## Sumber Data
 
-- **Citra satelit:** [Sentinel-2 SR Harmonized](https://developers.google.com/earth-engine/datasets/catalog/COPERNICUS_S2_SR_HARMONIZED) — European Space Agency, via Google Earth Engine.
-- **Batas administrasi:** [FAO GAUL 2015 Level-2](https://developers.google.com/earth-engine/datasets/catalog/FAO_GAUL_SIMPLIFIED_500m_2015_level2) — Food and Agriculture Organization.
-- **Data wilayah:** Badan Pusat Statistik Kabupaten Probolinggo; Pemerintah Kabupaten Probolinggo.
+- **Citra satelit** — [Sentinel-2 Surface Reflectance Harmonized](https://developers.google.com/earth-engine/datasets/catalog/COPERNICUS_S2_SR_HARMONIZED), European Space Agency, via Google Earth Engine
+- **Batas administrasi** — [FAO GAUL 2015 Level-2](https://developers.google.com/earth-engine/datasets/catalog/FAO_GAUL_SIMPLIFIED_500m_2015_level2), Food and Agriculture Organization
+- **Data wilayah** — Badan Pusat Statistik Kabupaten Probolinggo; Pemerintah Kabupaten Probolinggo
 
 ## Teknologi
 
@@ -221,10 +232,12 @@ Google Earth Engine · Leaflet · HTML · CSS · JavaScript · QGIS
 
 ## Keterbatasan
 
-- Ground truth dibuat melalui interpretasi visual sehingga mengandung unsur subjektivitas, terutama pada piksel batas.
-- Resolusi 10 meter menyebabkan piksel campuran pada objek berukuran kecil.
-- Komposit median Juni–Oktober meredam dinamika musiman dan peristiwa tunggal, sehingga hasil dibaca sebagai perubahan tutupan vegetasi antartahun, bukan pemetaan area terbakar secara spesifik.
-- Akurasi tinggi pada data testing tidak otomatis berlaku merata di seluruh wilayah.
+- Ground truth dibuat melalui interpretasi visual sehingga mengandung unsur subjektivitas, terutama pada piksel di batas antarkelas.
+- Jumlah 360 titik telah memenuhi ketentuan, namun belum tentu merepresentasikan seluruh variasi tutupan lahan di wilayah seluas 1.696 km².
+- Resolusi 10 meter masih memungkinkan terjadinya *mixed pixel* pada objek berukuran kecil.
+- Komposit median mengurangi pengaruh awan, tetapi juga meredam variasi kondisi vegetasi pada waktu tertentu.
+- Akurasi diperoleh dari *hold-out validation*, sehingga performa model di wilayah dengan karakteristik tutupan lahan berbeda masih memerlukan pengujian lanjutan.
+- Data vektor untuk WebGIS disederhanakan (generalisasi geometri) agar ringan dimuat browser. Seluruh klasifikasi, evaluasi model, dan perhitungan luas tetap menggunakan resolusi asli 10 meter, sehingga penyederhanaan ini tidak memengaruhi hasil analisis.
 
 ---
 

@@ -8,6 +8,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initLoader();
   initNavbarScroll();
   initParticles();
+  initFireSmokeCanvas();
   initMultiLayerParallax();
   initScrollReveal();
   initCountUp();
@@ -144,6 +145,160 @@ function createParticle(container, type) {
 
   p.style.setProperty('--dx', `${dx}px`);
   container.appendChild(p);
+}
+
+/* ============================================
+   FIRE & SMOKE CANVAS SIMULATION
+   ============================================ */
+function initFireSmokeCanvas() {
+  const canvas = document.getElementById('fire-smoke-canvas');
+  if (!canvas) return;
+
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  let width = (canvas.width = canvas.parentElement.offsetWidth || window.innerWidth);
+  let height = (canvas.height = canvas.parentElement.offsetHeight || window.innerHeight);
+
+  window.addEventListener('resize', () => {
+    width = canvas.width = canvas.parentElement.offsetWidth || window.innerWidth;
+    height = canvas.height = canvas.parentElement.offsetHeight || window.innerHeight;
+  }, { passive: true });
+
+  // Smoke particle class
+  class SmokeParticle {
+    constructor() {
+      this.reset(true);
+    }
+
+    reset(initial = false) {
+      // Spawn near the left-center area where fire smoke naturally rises
+      this.x = width * (0.05 + Math.random() * 0.45);
+      this.y = initial ? height * (0.2 + Math.random() * 0.7) : height * (0.6 + Math.random() * 0.3);
+      this.vx = 0.3 + Math.random() * 0.9;
+      this.vy = -(0.5 + Math.random() * 1.2);
+      this.radius = 20 + Math.random() * 40;
+      this.maxRadius = 90 + Math.random() * 80;
+      this.alpha = 0.01;
+      this.maxAlpha = 0.12 + Math.random() * 0.14;
+      this.growth = 0.25 + Math.random() * 0.35;
+      this.rotation = Math.random() * Math.PI * 2;
+      this.vr = (Math.random() - 0.5) * 0.01;
+      this.life = 0;
+      this.maxLife = 180 + Math.random() * 240;
+    }
+
+    update() {
+      this.life++;
+      this.x += this.vx + Math.sin(this.life * 0.02) * 0.4;
+      this.y += this.vy;
+      this.rotation += this.vr;
+
+      if (this.radius < this.maxRadius) {
+        this.radius += this.growth;
+      }
+
+      // Fade in and fade out
+      const progress = this.life / this.maxLife;
+      if (progress < 0.2) {
+        this.alpha = (progress / 0.2) * this.maxAlpha;
+      } else if (progress > 0.6) {
+        this.alpha = (1 - (progress - 0.6) / 0.4) * this.maxAlpha;
+      } else {
+        this.alpha = this.maxAlpha;
+      }
+
+      if (this.life >= this.maxLife || this.y < -50 || this.x > width + 50) {
+        this.reset();
+      }
+    }
+
+    draw() {
+      ctx.save();
+      ctx.translate(this.x, this.y);
+      ctx.rotate(this.rotation);
+
+      const grad = ctx.createRadialGradient(0, 0, 0, 0, 0, this.radius);
+      grad.addColorStop(0, `rgba(215, 205, 195, ${this.alpha})`);
+      grad.addColorStop(0.4, `rgba(160, 140, 125, ${this.alpha * 0.6})`);
+      grad.addColorStop(0.7, `rgba(100, 80, 65, ${this.alpha * 0.25})`);
+      grad.addColorStop(1, 'rgba(40, 30, 20, 0)');
+
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(0, 0, this.radius, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+  }
+
+  // Ember spark particle class
+  class EmberSpark {
+    constructor() {
+      this.reset(true);
+    }
+
+    reset(initial = false) {
+      this.x = width * (0.05 + Math.random() * 0.5);
+      this.y = initial ? height * Math.random() : height * (0.7 + Math.random() * 0.3);
+      this.vx = -1 + Math.random() * 2.5;
+      this.vy = -(1.2 + Math.random() * 3.5);
+      this.size = 1.2 + Math.random() * 3.2;
+      this.alpha = 0.4 + Math.random() * 0.6;
+      this.life = 0;
+      this.maxLife = 60 + Math.random() * 120;
+      this.hue = 15 + Math.random() * 35; // 15=deep orange/red, 50=bright yellow
+    }
+
+    update() {
+      this.life++;
+      this.x += this.vx + Math.sin(this.life * 0.1) * 0.6;
+      this.y += this.vy;
+      this.alpha *= 0.985;
+
+      if (this.life >= this.maxLife || this.alpha <= 0.05 || this.y < -20) {
+        this.reset();
+      }
+    }
+
+    draw() {
+      ctx.save();
+      ctx.shadowBlur = this.size * 3;
+      ctx.shadowColor = `hsl(${this.hue}, 100%, 60%)`;
+      ctx.fillStyle = `hsla(${this.hue}, 100%, 75%, ${this.alpha})`;
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+  }
+
+  // Create particles
+  const smokeCount = 35;
+  const emberCount = 65;
+  const smokeParticles = Array.from({ length: smokeCount }, () => new SmokeParticle());
+  const emberSparks = Array.from({ length: emberCount }, () => new EmberSpark());
+
+  // Animation Loop
+  function animate() {
+    ctx.clearRect(0, 0, width, height);
+
+    // Update and draw smoke
+    smokeParticles.forEach((sp) => {
+      sp.update();
+      sp.draw();
+    });
+
+    // Update and draw embers
+    emberSparks.forEach((ep) => {
+      ep.update();
+      ep.draw();
+    });
+
+    requestAnimationFrame(animate);
+  }
+
+  animate();
 }
 
 /* ============================================

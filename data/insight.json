@@ -1,0 +1,43 @@
+{
+  "pertanyaan_utama": [
+    {
+      "id": 1,
+      "pertanyaan": "Apakah vegetasi di kawasan Bromo mengalami pertambahan atau penyusutan antara 2023 dan 2024?",
+      "jawaban": "Tutupan vegetasi di Kabupaten Probolinggo mengalami pertambahan bersih (net gain) sebesar +115,43 km² (+11.543,36 hektar) atau meningkat +12,85% dari luas vegetasi 2023. Luas vegetasi meningkat dari 898,18 km² (89.817,88 Ha / 52,89% luas wilayah) pada 2023 menjadi 1.013,61 km² (101.361,24 Ha / 59,69%) pada 2024. Penambahan vegetasi (gain: 231,91 km² / 23.190,61 Ha) secara signifikan lebih besar dibandingkan pengurangan vegetasi (loss: 116,47 km² / 11.647,25 Ha), mengindikasikan tren pemulihan vegetasi secara keseluruhan."
+    },
+    {
+      "id": 2,
+      "pertanyaan": "Di mana perubahan terbesar terjadi?",
+      "jawaban": "Konsentrasi gain terbesar terlihat pada wilayah lereng dan bagian tengah kabupaten, terutama pada kawasan savana yang sebelumnya terdampak kebakaran September 2023. Sementara itu, loss lebih tersebar di sekitar area pertanian dan tepi permukiman.",
+      "lokasi_highlight": {
+        "lat": -7.942,
+        "lng": 112.953,
+        "zoom": 13,
+        "label": "Kawasan Lereng Bromo — area gain terbesar"
+      }
+    },
+    {
+      "id": 3,
+      "pertanyaan": "Seberapa dapat dipercaya hasilnya?",
+      "jawaban": "Hasil klasifikasi menunjukkan tingkat kepercayaan yang tinggi dengan akurasi keseluruhan 94,23%, Precision 97,96%, Recall 90,57%, dan F1-Score 94,12%. Dari 104 data testing, hanya 6 sampel yang salah diklasifikasi (1 False Positive dan 5 False Negative). Precision yang lebih tinggi dari Recall mengindikasikan model bersifat konservatif dalam mengklasifikasikan vegetasi."
+    }
+  ],
+  "penyebab_perubahan": [
+    "Pemulihan alami vegetasi pasca-kebakaran savana Bromo September 2023",
+    "Variasi curah hujan antartahun yang mendukung pertumbuhan vegetasi",
+    "Siklus tanam pertanian lahan kering",
+    "Perbedaan jumlah scene komposit (27 scene pada 2023 vs 17 scene pada 2024)"
+  ],
+  "rekomendasi": [
+    "Monitoring pemulihan ekosistem pasca-kebakaran secara berkelanjutan",
+    "Perencanaan konservasi kawasan penyangga Taman Nasional Bromo Tengger Semeru",
+    "Dukungan kebijakan tata ruang pemerintah daerah",
+    "Pemantauan berkala multi-temporal menggunakan citra Sentinel-2 periode berikutnya"
+  ],
+  "keterbatasan": [
+    "Ground truth diperoleh melalui interpretasi visual komposit",
+    "360 titik sampel belum tentu merepresentasikan seluruh variasi wilayah seluas 1.696,17 km²",
+    "Resolusi spasial 10 meter masih memungkinkan mixed pixel pada batas tutupan",
+    "Komposit median meredam variasi kondisi vegetasi intra-annual"
+  ]
+}
