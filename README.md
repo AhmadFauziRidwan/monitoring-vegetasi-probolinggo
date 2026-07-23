@@ -10,7 +10,7 @@ Proyek akhir (UAS) mata kuliah **Kapita Selekta Sistem Informasi (GIS)** dan **M
 
 | Komponen | Tautan |
 | --- | --- |
-| **WebGIS interaktif** | [WebGIS] https://monitoring-vegetasi-probolinggo.vercel.app/ |
+| **WebGIS interaktif** | https://monitoring-vegetasi-probolinggo.vercel.app/ |
 | **Laporan akhir (PDF)** | [report/Laporan_Kelompok10_Bromo.pdf](https://docs.google.com/document/d/1zjrX5uBQgGvPJ_wozfPmrMRlA3PtTKpMNdeZ8BMBGrc/edit?usp=sharing) |
 | **Data & hasil berukuran besar** | [Google Drive](https://drive.google.com/drive/folders/1Zyx4AGdo0ZvqpYDMLAdsrIQIllTrvSxF) |
 
