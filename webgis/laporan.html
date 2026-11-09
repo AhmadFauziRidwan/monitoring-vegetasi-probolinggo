@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laporan Vegetasi — Monitoring Vegetasi Bromo 2023–2024</title>
+  <meta name="description" content="Form pelaporan kondisi vegetasi di Kabupaten Probolinggo. Kirim laporan pengamatan vegetasi secara langsung.">
+  
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/laporan.css">
+  
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📋</text></svg>">
+</head>
+<body class="dashboard">
+
+  <!-- HEADER -->
+  <header class="dash-header">
+    <div class="dash-header__left">
+      <img src="assets/logo-probolinggo.png" alt="Logo Probolinggo" class="dash-header__logo">
+      <div>
+        <div class="dash-header__title">Monitoring Vegetasi Kawasan Bromo</div>
+        <div class="dash-header__subtitle">LAPORAN KONDISI VEGETASI · KABUPATEN PROBOLINGGO</div>
+      </div>
+    </div>
+    <nav class="dash-header__nav">
+      <a href="dashboard.html" class="dash-header__back" data-testid="nav-dashboard">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+        Dashboard
+      </a>
+      <a href="index.html" class="dash-header__back" data-testid="nav-beranda">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        Beranda
+      </a>
+    </nav>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="laporan-content">
+    <div class="laporan-container">
+
+      <!-- PAGE TITLE -->
+      <div class="laporan-header">
+        <h1 class="laporan-title">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          Laporan Kondisi Vegetasi
+        </h1>
+        <p class="laporan-subtitle">Kirim laporan pengamatan kondisi vegetasi di wilayah Kabupaten Probolinggo</p>
+      </div>
+
+      <!-- FORM SECTION -->
+      <section class="laporan-section" id="form-section">
+        <div class="section-card">
+          <div class="section-card__header">
+            <h2 class="section-card__title">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+              Form Laporan Baru
+            </h2>
+          </div>
+
+          <!-- Notification area -->
+          <div id="form-notification" class="notification hidden" role="alert" data-testid="form-notification"></div>
+
+          <form id="report-form" novalidate autocomplete="off">
+            <!-- Nama Pelapor -->
+            <div class="form-group">
+              <label for="report-name" class="form-label">Nama Pelapor <span class="required">*</span></label>
+              <input type="text" id="report-name" name="report-name" data-testid="report-name" class="form-input" placeholder="Masukkan nama lengkap pelapor" maxlength="100">
+              <div class="form-error" id="error-name" data-testid="error-name"></div>
+            </div>
+
+            <!-- Kecamatan -->
+            <div class="form-group">
+              <label for="report-district" class="form-label">Kecamatan <span class="required">*</span></label>
+              <select id="report-district" name="report-district" data-testid="report-district" class="form-select">
+                <option value="">-- Pilih Kecamatan --</option>
+                <option value="Bantaran">Bantaran</option>
+                <option value="Banyuanyar">Banyuanyar</option>
+                <option value="Besuk">Besuk</option>
+                <option value="Dringu">Dringu</option>
+                <option value="Gading">Gading</option>
+                <option value="Gending">Gending</option>
+                <option value="Kotaanyar">Kotaanyar</option>
+                <option value="Kraksaan">Kraksaan</option>
+                <option value="Krejengan">Krejengan</option>
+                <option value="Krucil">Krucil</option>
+                <option value="Kuripan">Kuripan</option>
+                <option value="Leces">Leces</option>
+                <option value="Lumbang">Lumbang</option>
+                <option value="Maron">Maron</option>
+                <option value="Paiton">Paiton</option>
+                <option value="Pajarakan">Pajarakan</option>
+                <option value="Pakuniran">Pakuniran</option>
+                <option value="Sukapura">Sukapura</option>
+                <option value="Sumber">Sumber</option>
+                <option value="Sumberasih">Sumberasih</option>
+                <option value="Tegalsiwalan">Tegalsiwalan</option>
+                <option value="Tiris">Tiris</option>
+                <option value="Tongas">Tongas</option>
+                <option value="Wonomerto">Wonomerto</option>
+              </select>
+              <div class="form-error" id="error-district" data-testid="error-district"></div>
+            </div>
+
+            <!-- Kondisi Vegetasi -->
+            <div class="form-group">
+              <label for="report-condition" class="form-label">Kondisi Vegetasi <span class="required">*</span></label>
+              <select id="report-condition" name="report-condition" data-testid="report-condition" class="form-select">
+                <option value="">-- Pilih Kondisi Vegetasi --</option>
+                <option value="Vegetasi Baik">Vegetasi Baik</option>
+                <option value="Vegetasi Sedang">Vegetasi Sedang</option>
+                <option value="Vegetasi Rendah">Vegetasi Rendah</option>
+                <option value="Terjadi Penurunan Vegetasi">Terjadi Penurunan Vegetasi</option>
+              </select>
+              <div class="form-error" id="error-condition" data-testid="error-condition"></div>
+            </div>
+
+            <!-- Tanggal Pengamatan -->
+            <div class="form-group">
+              <label for="report-date" class="form-label">Tanggal Pengamatan <span class="required">*</span></label>
+              <input type="date" id="report-date" name="report-date" data-testid="report-date" class="form-input">
+              <div class="form-error" id="error-date" data-testid="error-date"></div>
+            </div>
+
+            <!-- Deskripsi -->
+            <div class="form-group">
+              <label for="report-description" class="form-label">Deskripsi Laporan <span class="required">*</span></label>
+              <textarea id="report-description" name="report-description" data-testid="report-description" class="form-textarea" placeholder="Jelaskan kondisi vegetasi yang diamati secara detail..." rows="4" maxlength="1000"></textarea>
+              <div class="form-error" id="error-description" data-testid="error-description"></div>
+            </div>
+
+            <!-- Buttons -->
+            <div class="form-actions">
+              <button type="submit" id="submit-report" name="submit-report" data-testid="submit-report" class="btn-form btn-form--primary">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                Kirim Laporan
+              </button>
+              <button type="button" id="reset-report" name="reset-report" data-testid="reset-report" class="btn-form btn-form--secondary" onclick="resetForm()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+                Reset Form
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- HISTORY TABLE SECTION -->
+      <section class="laporan-section" id="history-section">
+        <div class="section-card">
+          <div class="section-card__header">
+            <h2 class="section-card__title">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              Riwayat Laporan Vegetasi
+            </h2>
+            <span class="badge" id="report-count" data-testid="report-count">0 Laporan</span>
+          </div>
+
+          <div class="table-wrapper" id="table-wrapper" data-testid="table-wrapper">
+            <div class="empty-state" id="empty-state" data-testid="empty-state">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              <p>Belum ada laporan vegetasi.</p>
+              <span>Laporan yang dikirim akan muncul di sini.</span>
+            </div>
+            <table class="report-table" id="report-table" data-testid="report-table" style="display:none;">
+              <thead>
+                <tr>
+                  <th>No</th>
+                  <th>Nama Pelapor</th>
+                  <th>Kecamatan</th>
+                  <th>Kondisi</th>
+                  <th>Tanggal</th>
+                  <th>Deskripsi</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="report-tbody" data-testid="report-tbody">
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Detail Modal -->
+  <div class="modal-overlay" id="detail-modal" data-testid="detail-modal" style="display:none;">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title">Detail Laporan Vegetasi</h3>
+        <button class="modal-close" id="modal-close" data-testid="modal-close" onclick="closeModal()">&times;</button>
+      </div>
+      <div class="modal-body" id="modal-body" data-testid="modal-body">
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div class="modal-overlay" id="delete-modal" data-testid="delete-modal" style="display:none;">
+    <div class="modal-content modal-content--sm">
+      <div class="modal-header modal-header--warning">
+        <h3 class="modal-title">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          Konfirmasi Hapus
+        </h3>
+        <button class="modal-close" onclick="closeDeleteModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p id="delete-message" data-testid="delete-message">Apakah Anda yakin ingin menghapus laporan ini?</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-form btn-form--danger" id="confirm-delete" data-testid="confirm-delete" onclick="confirmDelete()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+          Hapus
+        </button>
+        <button class="btn-form btn-form--secondary" onclick="closeDeleteModal()">Batal</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/laporan.js"></script>
+</body>
+</html>

@@ -116,10 +116,51 @@ Lalu buka **`http://localhost:8000`** di browser. Halaman akan otomatis dialihka
 
 | Tab | Isi |
 | --- | --- |
-| **Tab 1 — Peta Hasil** | Basemap, batas Kabupaten Probolinggo, layer target vegetasi 2023, target vegetasi 2024, gain, dan loss; dilengkapi legenda, layer control, zoom/pan, serta popup informasi berisi nama wilayah, objek target, periode, luas, dan persentase perubahan |
+| **Tab 1 — Peta Hasil** | Basemap, batas Kabupaten Probolinggo, layer target vegetasi 2023, target vegetasi 2024, gain, dan loss; dilengkapi legenda, layer control, zoom/pan, popup informasi, pencarian wilayah 24 kecamatan, filter data multi-parameter, dan unduh laporan PDF |
 | **Tab 2 — Data & Proses** | Sumber data, periode komposit, metode cloud masking, metode komposit, daftar band dan indeks, ground truth, skema split, seed, jumlah trees, serta diagram alur pengolahan data |
 | **Tab 3 — Evaluasi Model** | Jumlah data training (256) dan testing (104), confusion matrix, nilai Accuracy/Precision/Recall/F1-score, interpretasi FP dan FN, serta keterbatasan model |
 | **Tab 4 — Insight Hasil** | Ringkasan luas dan perubahan, lokasi perubahan terbesar, pola distribusi, kemungkinan penyebab, potensi penggunaan hasil, rekomendasi lanjutan, dan keterbatasan |
+| **Tab 5 — Laporan Vegetasi** | Integrasi ringkasan data laporan masyarakat/observer lapangan serta akses cepat menuju halaman formulir dan tabel riwayat pelaporan vegetasi |
+
+---
+
+## Fitur Interaktif Tambahan & Automation Testing
+
+Aplikasi WebGIS telah dilengkapi 4 fitur interaktif mutakhir yang dirancang khusus untuk memfasilitasi pengujian otomatis (*Automation Testing*) menggunakan **Katalon Studio**:
+
+### 1. Form Laporan Kondisi Vegetasi (`webgis/laporan.html`)
+- Formulir pelaporan kondisi tutupan vegetasi oleh observer/masyarakat dengan field:
+  - `report-name`: Nama pelapor (wajib diisi).
+  - `report-district`: Dropdown 24 kecamatan resmi Kabupaten Probolinggo.
+  - `report-condition`: Dropdown kondisi (*Vegetasi Baik*, *Vegetasi Sedang*, *Vegetasi Rendah*, *Terjadi Penurunan Vegetasi*).
+  - `report-date`: Date picker pengamatan (maksimal tanggal hari ini).
+  - `report-description`: Textarea catatan pengamatan lapangan.
+- Dilengkapi tombol `submit-report` (Kirim Laporan) dan `reset-report` (Reset Form).
+- Validasi input ketat di sisi klien dengan pesan kesalahan spesifik (`error-name`, `error-district`, `error-condition`, `error-date`, `error-description`).
+- Penyimpanan persisten menggunakan browser `localStorage` (`vegetasi_laporan_data`).
+- Tabel Riwayat Laporan Vegetasi (`report-table`, `report-tbody`) dilengkapi fitur **Detail Laporan** (`detail-modal`) dan **Hapus Laporan** dengan konfirmasi (`delete-modal`).
+
+### 2. Pencarian Wilayah (`search-district`, `search-button`, `reset-search`)
+- Pencarian cerdas nama kecamatan di Kabupaten Probolinggo (24 kecamatan resmi).
+- Dilengkapi penanganan input kosong (*"Masukkan nama wilayah terlebih dahulu"*) dan wilayah tidak ditemukan (*"Wilayah tidak ditemukan"*).
+- Navigasi otomatis peta (`flyTo`), marker berdenyut (*pulsing pin*), radius highlight, dan popup informasi wilayah.
+
+### 3. Filter Data Vegetasi (`filter-year`, `filter-type`, `reset-filter`)
+- Filter tahun (*2023*, *2024*, *Semua Tahun*) dan jenis data (*Kondisi Vegetasi*, *Perubahan Vegetasi*, *Vegetasi Gain*, *Vegetasi Loss*).
+- Sinkronisasi real-time dengan layer Leaflet dan checkbox layer control tanpa merusak visualisasi awal.
+
+### 4. Unduh Laporan PDF (`download-report`)
+- Ekspor ringkasan hasil monitoring ke dokumen PDF resmi `Laporan_Monitoring_Vegetasi_Probolinggo.pdf` menggunakan `jsPDF`.
+- Berisi metadata, statistik tutupan 2023 & 2024, evaluasi Random Forest (94,23%), serta kesimpulan berbasis dataset nyata.
+
+---
+
+## Skenario Automation Testing Katalon Studio
+
+| Kode | Jenis Pengujian | Skenario | Expected Result | Status |
+| --- | --- | --- | --- | --- |
+| **TC_01** | Positive Testing | Pengiriman laporan dengan seluruh field valid | Laporan diterima, notifikasi `"Laporan berhasil dikirim!"` muncul, data tersimpan di tabel riwayat | **PASS** |
+| **TC_02** | Negative Testing | Pengiriman laporan dengan field Kecamatan kosong | Submit ditolak, pesan validasi `"Kecamatan wajib dipilih!"` muncul, data tidak masuk ke tabel riwayat | **PASS** |
 
 ---
 
@@ -138,9 +179,10 @@ Lalu buka **`http://localhost:8000`** di browser. Halaman akan otomatis dialihka
 │
 ├── webgis/                         Aplikasi WebGIS
 │   ├── index.html                  Halaman landing
-│   ├── dashboard.html              Dashboard empat tab
-│   ├── css/                        variables.css, landing.css, dashboard.css
-│   ├── js/                         landing.js, dashboard.js
+│   ├── dashboard.html              Dashboard WebGIS interaktif
+│   ├── laporan.html                Halaman pelaporan kondisi vegetasi
+│   ├── css/                        variables.css, landing.css, dashboard.css, laporan.css
+│   ├── js/                         landing.js, dashboard.js, dashboard-features.js, laporan.js
 │   └── assets/                     Logo dan gambar pendukung
 │
 ├── data/                           Data spasial (GeoJSON)

@@ -29,10 +29,30 @@
         <div class="dash-header__subtitle">KAB. PROBOLINGGO · SENTINEL-2 · RANDOM FOREST · 2023–2024</div>
       </div>
     </div>
-    <a href="index.html" class="dash-header__back">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
-      Beranda
-    </a>
+    <nav class="dash-header__nav">
+      <div class="dash-header__quick-links">
+        <a href="#search-card" class="quick-link-btn" id="nav-quick-search" title="Pencarian Wilayah">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span>Pencarian</span>
+        </a>
+        <a href="#filter-card" class="quick-link-btn" id="nav-quick-filter" title="Filter Data">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+          <span>Filter</span>
+        </a>
+        <a href="#download-card" class="quick-link-btn" id="nav-quick-download" title="Unduh Laporan">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>Unduh</span>
+        </a>
+      </div>
+      <a href="laporan.html" class="dash-header__back" id="nav-laporan" data-testid="nav-laporan" style="color:var(--amber-400); border-color:var(--border-hover); background:rgba(217, 119, 6, 0.08);">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        Laporan Vegetasi
+      </a>
+      <a href="index.html" class="dash-header__back" data-testid="nav-beranda">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+        Beranda
+      </a>
+    </nav>
   </header>
 
   <!-- ============================================
@@ -50,6 +70,9 @@
     </button>
     <button class="dash-tab" data-tab="tab-insight" role="tab" aria-selected="false" id="btn-tab-insight">
       <span class="dash-tab__icon">💡</span>Insight Hasil
+    </button>
+    <button class="dash-tab" data-tab="tab-laporan" role="tab" aria-selected="false" id="btn-tab-laporan" data-testid="nav-tab-laporan">
+      <span class="dash-tab__icon">📋</span>Laporan Vegetasi
     </button>
   </nav>
 
@@ -246,6 +269,85 @@
               <span style="color:var(--color-gain);">▲ Gain: 23.190,61 Ha (231,91 km²)</span>
               <span style="color:var(--color-loss);">▼ Loss: 11.647,25 Ha (116,47 km²)</span>
               <span>Tetap Vegetasi: 78.170,63 Ha (781,71 km²)</span>
+            </div>
+          </div>
+
+          <!-- PENCARIAN WILAYAH -->
+          <div class="sidebar-card sidebar-card--mini" id="search-card">
+            <div class="sidebar-card__label">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle; margin-right:4px;"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              Pencarian Wilayah
+            </div>
+            <div class="sidebar-card__detail">
+              <div class="search-box">
+                <input type="text" id="search-district" name="search-district" data-testid="search-district" class="form-input form-input--sm" placeholder="Ketik nama kecamatan..." autocomplete="off">
+                <div class="search-actions">
+                  <button class="map-control-btn" id="search-button" name="search-button" data-testid="search-button" type="button">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    Cari
+                  </button>
+                  <button class="map-control-btn" id="reset-search" name="reset-search" data-testid="reset-search" type="button">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+                    Reset
+                  </button>
+                </div>
+                <div class="search-result" id="search-result" data-testid="search-result"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- FILTER DATA VEGETASI -->
+          <div class="sidebar-card sidebar-card--mini" id="filter-card">
+            <div class="sidebar-card__label">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle; margin-right:4px;"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+              Filter Data Vegetasi
+            </div>
+            <div class="sidebar-card__detail">
+              <div class="filter-box">
+                <div class="filter-group">
+                  <label class="filter-label" for="filter-year">Filter Tahun</label>
+                  <select id="filter-year" name="filter-year" data-testid="filter-year" class="form-select form-select--sm">
+                    <option value="all">Semua Tahun</option>
+                    <option value="2023">2023</option>
+                    <option value="2024">2024</option>
+                  </select>
+                </div>
+                <div class="filter-group">
+                  <label class="filter-label" for="filter-type">Jenis Data</label>
+                  <select id="filter-type" name="filter-type" data-testid="filter-type" class="form-select form-select--sm">
+                    <option value="all">Semua Jenis Data</option>
+                    <option value="kondisi">Kondisi Vegetasi</option>
+                    <option value="perubahan">Perubahan Vegetasi</option>
+                    <option value="gain">Vegetasi Gain</option>
+                    <option value="loss">Vegetasi Loss</option>
+                  </select>
+                </div>
+                <div class="filter-actions">
+                  <button class="map-control-btn" id="reset-filter" name="reset-filter" data-testid="reset-filter" type="button" style="width:100%;">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+                    Reset Filter
+                  </button>
+                </div>
+                <div id="filter-status-area"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- UNDUH LAPORAN -->
+          <div class="sidebar-card sidebar-card--mini" id="download-card">
+            <div class="sidebar-card__label">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle; margin-right:4px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Unduh Laporan
+            </div>
+            <div class="sidebar-card__detail">
+              <p style="font-size:11px; color:var(--text-tertiary); margin-bottom:var(--space-2);">
+                Ekspor ringkasan analisis statistik dan monitoring vegetasi ke file PDF resmi.
+              </p>
+              <button class="btn-download" id="download-report" name="download-report" data-testid="download-report" type="button">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Unduh Laporan PDF
+              </button>
+              <div id="download-status" style="font-size:11px; margin-top:4px; text-align:center;"></div>
             </div>
           </div>
 
@@ -757,13 +859,50 @@
       </div>
     </div>
 
+
+    <!-- ========== TAB 5: LAPORAN VEGETASI ========== -->
+    <div class="tab-panel" id="tab-laporan" role="tabpanel">
+      <div class="insight-tab">
+        <div class="insight-section">
+          <div class="insight-section__title">📋 Laporan Kondisi Vegetasi</div>
+          <div class="content-block">
+            <div class="content-block__icon">📝</div>
+            <div class="content-block__title">Form &amp; Riwayat Laporan Kondisi Vegetasi</div>
+            <p class="content-block__text" style="margin-bottom: var(--space-4);">
+              Fitur Laporan Vegetasi memungkinkan masyarakat dan observer lapangan untuk mengirimkan laporan
+              kondisi tutupan vegetasi dan memantau riwayat laporan di Kabupaten Probolinggo secara persisten.
+            </p>
+            <div style="display:flex; gap:var(--space-3); flex-wrap:wrap;">
+              <a href="laporan.html" class="btn-download" style="display:inline-flex; width:auto; text-decoration:none; padding:10px 20px;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                Buka Halaman Laporan Vegetasi Lengkap
+              </a>
+            </div>
+          </div>
+
+          <div class="content-block">
+            <div class="content-block__icon">📊</div>
+            <div class="content-block__title">Ringkasan Laporan Tersimpan</div>
+            <p class="content-block__text" id="tab-laporan-summary">
+              Memuat data riwayat laporan...
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
   </main>
 
   <!-- Leaflet JS -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
     integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   
+  <!-- jsPDF for PDF generation -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"></script>
+  
   <!-- Dashboard JS -->
   <script src="js/dashboard.js"></script>
+  <!-- Additional Features (Search, Filter, PDF Download) -->
+  <script src="js/dashboard-features.js"></script>
 </body>
 </html>
